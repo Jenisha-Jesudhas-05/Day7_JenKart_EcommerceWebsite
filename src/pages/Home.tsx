@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types/Product";
 import axios from "axios";
 import { ProductCard } from "../components/ProductCard";
-import { Carousel } from "../components/Carousel";
 import { Link } from "react-router-dom";
 
 export const Home = () => {
