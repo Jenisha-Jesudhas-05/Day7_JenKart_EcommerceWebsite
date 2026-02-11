@@ -64,27 +64,29 @@ export const Home = () => {
 
       {/* Featured Products */}
       <section className="max-w-7xl mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center">
-          Featured Products
-        </h2>
+  <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center">
+    Featured Products
+  </h2>
 
-        {error && (
-          <p className="text-center text-red-500 mb-6">{error}</p>
-        )}
+  {error && <p className="text-center text-red-500 mb-6">{error}</p>}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="animate-pulse bg-gray-200 h-72 rounded-lg"
-                />
-              ))
-            : featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+  <div className="overflow-hidden relative">
+    <div className="flex animate-slide space-x-4">
+      {/* Duplicate products for smooth looping */}
+      {[...featuredProducts, ...featuredProducts].map((product, index) => (
+        <div
+          key={index}
+          className="flex-shrink-0 w-60 flex flex-col justify-between"
+        >
+          <ProductCard product={product} />
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+
 
       {/* Categories */}
       <section className="max-w-7xl mx-auto px-4">
@@ -108,27 +110,56 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Trust Badges */}
-      <section className="bg-gray-50 py-12">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <p className="text-3xl font-bold">🚚</p>
-            <p className="font-medium mt-2">Fast Delivery</p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold">💳</p>
-            <p className="font-medium mt-2">Secure Payments</p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold">⭐</p>
-            <p className="font-medium mt-2">Top Rated</p>
-          </div>
-          <div>
-            <p className="text-3xl font-bold">📞</p>
-            <p className="font-medium mt-2">24/7 Support</p>
-          </div>
-        </div>
-      </section>
+      {/* Enhanced Trust Badges */}
+<section className="bg-gradient-to-b from-gray-50 to-white py-16">
+  <div className="max-w-6xl mx-auto px-6">
+    <div className="text-center mb-12">
+      <h2 className="text-3xl font-bold text-gray-800">
+        Why Shop With Us?
+      </h2>
+      <p className="text-gray-500 mt-2">
+        We ensure quality service and a seamless shopping experience
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      
+      <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-8 text-center transform hover:-translate-y-2">
+        <div className="text-4xl mb-4">🚚</div>
+        <h3 className="font-semibold text-lg">Fast Delivery</h3>
+        <p className="text-gray-500 text-sm mt-2">
+          Get your orders delivered quickly and safely.
+        </p>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-8 text-center transform hover:-translate-y-2">
+        <div className="text-4xl mb-4">💳</div>
+        <h3 className="font-semibold text-lg">Secure Payments</h3>
+        <p className="text-gray-500 text-sm mt-2">
+          100% secure transactions with trusted payment gateways.
+        </p>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-8 text-center transform hover:-translate-y-2">
+        <div className="text-4xl mb-4">⭐</div>
+        <h3 className="font-semibold text-lg">Top Rated</h3>
+        <p className="text-gray-500 text-sm mt-2">
+          Loved by thousands of satisfied customers.
+        </p>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-8 text-center transform hover:-translate-y-2">
+        <div className="text-4xl mb-4">📞</div>
+        <h3 className="font-semibold text-lg">24/7 Support</h3>
+        <p className="text-gray-500 text-sm mt-2">
+          Our team is always here to help you anytime.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
     </div>
   );
 };
