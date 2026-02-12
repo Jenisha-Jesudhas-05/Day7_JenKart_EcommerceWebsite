@@ -3,19 +3,18 @@ import { useCart } from "../components/CartContext";
 import type { Product } from "../types/Product";
 
 export const WishlistPage = () => {
-  const { wishlist, removeFromWishlist } = useWishlist(); // wishlist context
-  const { addToCart } = useCart(); // cart context
+  const { wishlist, removeFromWishlist } = useWishlist(); 
+  const { addToCart } = useCart(); 
 
   const handleMoveToCart = (product: Product) => {
-    addToCart(product); // add to cart
-    removeFromWishlist(product.id); // remove from wishlist
+    addToCart(product); 
+    removeFromWishlist(product.id); 
   };
 
   const handleRemove = (productId: number) => {
-    removeFromWishlist(productId); // just remove from wishlist
+    removeFromWishlist(productId); 
   };
 
-  // Show message if wishlist is empty
   if (wishlist.length === 0) {
     return (
       <p className="text-center mt-10 text-gray-500 text-lg">
@@ -31,7 +30,6 @@ export const WishlistPage = () => {
           key={product.id}
           className="border rounded-lg p-4 flex flex-col justify-between bg-white shadow hover:shadow-lg transition"
         >
-          {/* Product Info */}
           <img
             src={product.image}
             alt={product.title}
@@ -39,8 +37,6 @@ export const WishlistPage = () => {
           />
           <h2 className="font-semibold text-lg line-clamp-2 mb-2">{product.title}</h2>
           <p className="text-xl font-bold mb-4">${product.price}</p>
-
-          {/* Action Buttons */}
           <div className="flex flex-col gap-2 mt-auto">
             <button
               onClick={() => handleMoveToCart(product)}

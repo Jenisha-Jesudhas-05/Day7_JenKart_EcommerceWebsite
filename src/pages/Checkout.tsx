@@ -6,7 +6,6 @@ import { FaShoppingCart, FaCog, FaTruck, FaHome, FaCreditCard, FaMoneyBillWave }
 export const Checkout = () => {
   const { cart, clearCart } = useCart();
 
-  // Payment state
   const [paymentMethod, setPaymentMethod] = useState<"COD" | "CARD" | "UPI">("COD");
   const [upiApp, setUpiApp] = useState<"GPay" | "PhonePe" | "Paytm" | "AmazonPay" | "BHIM" | "Other">("GPay");
   const [upiId, setUpiId] = useState("");
@@ -34,10 +33,9 @@ export const Checkout = () => {
       setCurrentStep(0);
       clearCart();
       setLoading(false);
-    }, 1500); // simulate API call
+    }, 1500); 
   };
 
-  // Auto progress animation
   useEffect(() => {
     if (!orderPlaced) return;
     if (currentStep < steps.length - 1) {
@@ -55,7 +53,6 @@ export const Checkout = () => {
       </div>
     );
 
-  // ================= ORDER CONFIRMATION =================
   if (orderPlaced) {
     const progressPercentage = (currentStep / (steps.length - 1)) * 100;
     const estimatedDate = new Date();
@@ -63,7 +60,6 @@ export const Checkout = () => {
 
     return (
       <div className="max-w-5xl mx-auto py-12 px-4 space-y-10">
-        {/* Success Card */}
         <div className="bg-white shadow-xl rounded-3xl p-10 text-center">
           <div className="text-green-600 text-6xl mb-4">✔</div>
           <h1 className="text-3xl font-bold mb-2">Order Confirmed!</h1>
@@ -74,7 +70,6 @@ export const Checkout = () => {
           </p>
         </div>
 
-        {/* Progress Tracker */}
         <div className="bg-white shadow-xl rounded-3xl p-8">
           <h2 className="text-xl font-semibold mb-6 text-center">Track Your Order</h2>
           <div className="relative">
@@ -118,7 +113,6 @@ export const Checkout = () => {
           </div>
         </div>
 
-        {/* Order Summary */}
         <div className="bg-white shadow-xl rounded-3xl p-8">
           <h2 className="text-xl font-semibold mb-6">Order Summary</h2>
           <div className="space-y-4">
@@ -165,14 +159,13 @@ export const Checkout = () => {
     );
   }
 
-  // ================= CHECKOUT FORM =================
   return (
     <div className="max-w-6xl mx-auto py-10 px-4">
       <h1 className="text-3xl font-bold mb-8 text-center md:text-left">Checkout</h1>
       <div className="flex flex-col md:flex-row gap-8">
-        {/* Left: Form */}
+        
         <div className="flex-1 space-y-6">
-          {/* Items */}
+          
           <div className="bg-white shadow-xl rounded-3xl p-6 space-y-4">
             {cart.map((item) => (
               <div key={item.id} className="flex justify-between items-center border-b pb-4">
@@ -192,9 +185,7 @@ export const Checkout = () => {
             </div>
           </div>
 
-          {/* Form */}
           <form onSubmit={handlePlaceOrder} className="space-y-6">
-            {/* Contact */}
             <div className="bg-white shadow-xl rounded-3xl p-6 space-y-4">
               <h2 className="text-xl font-semibold">Contact Details</h2>
               <div className="grid md:grid-cols-3 gap-4">
@@ -204,7 +195,6 @@ export const Checkout = () => {
               </div>
             </div>
 
-            {/* Shipping */}
             <div className="bg-white shadow-xl rounded-3xl p-6 space-y-4">
               <h2 className="text-xl font-semibold">Shipping Address</h2>
               <div className="grid md:grid-cols-2 gap-4">
@@ -215,11 +205,9 @@ export const Checkout = () => {
               </div>
             </div>
 
-            {/* Payment */}
             <div className="bg-white shadow-xl rounded-3xl p-6 space-y-4">
               <h2 className="text-xl font-semibold">Payment Method</h2>
               <div className="grid md:grid-cols-3 gap-4">
-                {/* COD */}
                 <label className={`flex items-center gap-3 p-4 border rounded-2xl cursor-pointer transition ${
                   paymentMethod === "COD" ? "border-blue-600 bg-blue-50 shadow-lg" : "hover:border-gray-400"
                 }`}>
@@ -228,7 +216,6 @@ export const Checkout = () => {
                   <span>Cash on Delivery (COD)</span>
                 </label>
 
-                {/* Card */}
                 <label className={`flex flex-col gap-3 p-4 border rounded-2xl cursor-pointer transition ${
                   paymentMethod === "CARD" ? "border-blue-600 bg-blue-50 shadow-lg" : "hover:border-gray-400"
                 }`}>
@@ -249,7 +236,6 @@ export const Checkout = () => {
                   )}
                 </label>
 
-                {/* UPI */}
                 <label className={`flex flex-col gap-3 p-4 border rounded-2xl cursor-pointer transition ${
                   paymentMethod === "UPI" ? "border-blue-600 bg-blue-50 shadow-lg" : "hover:border-gray-400"
                 }`}>
@@ -294,7 +280,6 @@ export const Checkout = () => {
           </form>
         </div>
 
-        {/* Right: Sticky Order Summary */}
         <div className="hidden md:block md:w-1/3 sticky top-20">
           <div className="bg-white shadow-xl rounded-3xl p-6 space-y-4">
             <h2 className="text-xl font-semibold mb-4">Order Summary</h2>

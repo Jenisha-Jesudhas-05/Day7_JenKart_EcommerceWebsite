@@ -1,6 +1,6 @@
 import type { Product } from "../types/Product";
 import { useCart } from "../components/CartContext";
-import { useWishlist } from "../components/WishlistContext"; // new
+import { useWishlist } from "../components/WishlistContext";
 import { Link } from "react-router-dom";
 
 interface Props {
@@ -11,7 +11,7 @@ export const ProductCard = ({ product }: Props) => {
   const { addToCart } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
-  const wishlisted = isInWishlist(product.id); // check if product is in wishlist
+  const wishlisted = isInWishlist(product.id); 
 
   const handleAddToCart = () => {
     addToCart(product);
@@ -25,7 +25,6 @@ export const ProductCard = ({ product }: Props) => {
   return (
     <div className="relative h-[500px] border rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-1 flex flex-col p-4 bg-white group">
 
-      {/* Wishlist Heart */}
       <button
         onClick={handleWishlistToggle}
         className={`
@@ -37,7 +36,6 @@ export const ProductCard = ({ product }: Props) => {
         {wishlisted ? "❤️" : "🤍"}
       </button>
 
-      {/* Best Seller Badge */}
       {product.rating.rate >= 4.5 && (
         <span className="
           absolute -top-1 left-2 bg-red-400 text-white text-sm font-bold px-3 py-1 rounded-lg shadow-lg z-20 
@@ -48,22 +46,17 @@ export const ProductCard = ({ product }: Props) => {
         </span>
       )}
 
-      {/* Product Image */}
       <img
         src={product.image}
         alt={product.title}
         className="h-48 object-contain mb-4 mx-auto relative z-10"
       />
 
-      {/* Category Badge */}
       <span className="text-xs uppercase bg-gray-200 px-2 py-1 rounded-full mb-2 self-start">
         {product.category}
       </span>
 
-      {/* Title */}
       <h2 className="font-semibold text-lg line-clamp-2">{product.title}</h2>
-
-      {/* Rating */}
       <div className="flex items-center mt-1 mb-2 space-x-1 text-yellow-400">
         {Array.from({ length: 5 }).map((_, i) => (
           <span key={i}>{i < Math.round(product.rating.rate) ? "★" : "☆"}</span>
@@ -71,10 +64,7 @@ export const ProductCard = ({ product }: Props) => {
         <span className="text-gray-500 text-sm">({product.rating.count})</span>
       </div>
 
-      {/* Price */}
       <p className="text-xl font-bold mb-4">${product.price}</p>
-
-      {/* Action Buttons */}
       <div className="mt-auto flex flex-col gap-2">
         <Link
           to={`/products/${product.id}`}

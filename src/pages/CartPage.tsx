@@ -27,22 +27,19 @@ export const CartPage = () => {
           key={item.id}
           className="flex justify-between items-center border p-4 rounded-lg mb-4 gap-4"
         >
-          {/* Product Image */}
           <div className="w-24 h-24 flex-shrink-0">
             <img
-              src={item.image} // Assuming your cart items have an 'image' property
+              src={item.image}
               alt={item.title}
               className="w-full h-full object-cover rounded"
             />
           </div>
 
-          {/* Product Info */}
           <div className="flex-1">
             <h2 className="font-semibold text-lg">{item.title}</h2>
             <p>Quantity: {item.quantity}</p>
           </div>
 
-          {/* Price + Remove */}
           <div className="text-right flex flex-col items-end gap-2">
             <p className="font-bold">
               ${(item.price * item.quantity).toFixed(2)}
@@ -70,7 +67,7 @@ export const CartPage = () => {
 
           <button
             onClick={() => navigate("/checkout")}
-            disabled={cart.length === 0} // Disabled if cart is empty
+            disabled={cart.length === 0} 
             className={`px-6 py-2 rounded transition ${
               cart.length === 0
                 ? "bg-gray-400 text-gray-200 cursor-not-allowed"

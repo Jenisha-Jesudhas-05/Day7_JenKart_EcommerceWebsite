@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 export const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -43,10 +43,6 @@ export const Home = () => {
 
   return (
     <div className="space-y-20">
-      {/* Hero */}
-      {/* <Carousel /> */}
-
-      {/* Welcome / CTA */}
       <section className="text-center px-4 max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
           Shop Smarter. Live Better.
@@ -62,7 +58,6 @@ export const Home = () => {
         </Link>
       </section>
 
-      {/* Featured Products */}
       <section className="max-w-7xl mx-auto px-4">
   <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center">
     Featured Products
@@ -72,7 +67,6 @@ export const Home = () => {
 
   <div className="overflow-hidden relative">
     <div className="flex animate-slide space-x-4">
-      {/* Duplicate products for smooth looping */}
       {[...featuredProducts, ...featuredProducts].map((product, index) => (
         <div
           key={index}
@@ -85,10 +79,6 @@ export const Home = () => {
   </div>
 </section>
 
-
-
-
-      {/* Categories */}
       <section className="max-w-7xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-semibold mb-8 text-center">
           Shop by Category
@@ -110,7 +100,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Enhanced Trust Badges */}
 <section className="bg-gradient-to-b from-gray-50 to-white py-16">
   <div className="max-w-6xl mx-auto px-6">
     <div className="text-center mb-12">

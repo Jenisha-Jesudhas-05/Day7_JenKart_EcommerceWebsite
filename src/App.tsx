@@ -11,15 +11,16 @@ import { WishlistProvider } from "./components/WishlistContext";
 import { WishlistPage } from "./pages/WishlistPage";
 import { LoadingProvider, useLoading } from "./components/LoadingContext";
 import { LoadingSpinner } from "./components/LoadingSpinner";
+import { AuthProvider } from "./components/AuthContext"; 
+import { Login } from "./pages/Login";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
-
-// Layout component to include Navbar + LoadingSpinner
 const AppLayout = () => {
   const { loading } = useLoading();
 
   return (
     <>
-      {loading && <LoadingSpinner />} {/* Show loading overlay */}
+      {loading && <LoadingSpinner />}
       <Navbar />
       <main className="flex-grow">
         <Routes>
@@ -29,6 +30,15 @@ const AppLayout = () => {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/login" element={<Login />} />
+           <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </main>
       <Footer />
@@ -38,17 +48,19 @@ const AppLayout = () => {
 
 export const App = () => {
   return (
-    <CartProvider>
-      <WishlistProvider>
-        <LoadingProvider>
-          <Router>
-            <div className="flex flex-col min-h-screen">
-              <AppLayout />
-            </div>
-          </Router>
-        </LoadingProvider>
-      </WishlistProvider>
-    </CartProvider>
+    <AuthProvider> {/* ✅ Wrap everything inside AuthProvider */}
+      <CartProvider>
+        <WishlistProvider>
+          <LoadingProvider>
+            <Router>
+              <div className="flex flex-col min-h-screen">
+                <AppLayout />
+              </div>
+            </Router>
+          </LoadingProvider>
+        </WishlistProvider>
+      </CartProvider>
+    </AuthProvider>
   );
 };
 

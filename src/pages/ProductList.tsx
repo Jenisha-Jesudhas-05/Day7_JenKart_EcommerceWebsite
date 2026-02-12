@@ -16,14 +16,12 @@ export const ProductList = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // ✅ Check URL query params for category
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const categoryFromURL = queryParams.get("category");
     if (categoryFromURL) setSelectedCategory(categoryFromURL);
   }, [location.search]);
 
-  // Fetch products and categories
   useEffect(() => {
     setLoading(true);
 
@@ -46,7 +44,6 @@ export const ProductList = () => {
       .catch((err) => console.error(err));
   }, []);
 
-  // Filter products whenever category or search term changes
   useEffect(() => {
     let temp = [...products];
     if (selectedCategory !== "all") {
@@ -67,7 +64,6 @@ export const ProductList = () => {
 
   return (
     <div className="max-w-7xl mx-auto p-4 space-y-6">
-      {/* Search and Filter */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
         <input
           type="text"
@@ -91,7 +87,6 @@ export const ProductList = () => {
         </select>
       </div>
 
-      {/* Products Grid */}
       {filteredProducts.length === 0 ? (
         <div className="text-center text-gray-500">No products found.</div>
       ) : (
@@ -102,7 +97,6 @@ export const ProductList = () => {
             ))}
           </div>
 
-          {/* Back to Products Button */}
           {(selectedCategory !== "all" || searchTerm.trim() !== "") && (
             <div className="text-center mt-8">
               <button
